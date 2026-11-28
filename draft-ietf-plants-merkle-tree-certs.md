@@ -1606,6 +1606,8 @@ If both a landmark-relative and a standalone certificate are usable, an authenti
 
 If a relying party's trusted subtrees stay up-to-date, an authenticating party can go long periods without sending that relying party a standalone certificate. Intolerance to standalone certificates between those parties could then go unnoticed until one is needed, e.g. when the relying party misses updates to its trusted subtrees or after a mass reissuance. To keep standalone certificates exercised, an authenticating party MAY choose to send a standalone certificate on some connections when a landmark-relative certificate is also usable. Like GREASE {{!RFC8701}}, this allows the authenticating party to verify that a potentially rarely exercised case still works.
 
+How often to do this, and for which connections, is a matter of local policy, both for an authenticating party and for a relying party that advertises just the CA ID for the same purpose ({{single-log-landmark-groups}}). Two effects are worth avoiding. Choices that are synchronized across many parties would themselves cause an abrupt shift to standalone certificates, and a pattern that is stable for one relying party could contribute to fingerprinting ({{privacy-considerations}}). Choosing connections independently at random is one way to avoid both.
+
 ### Single-Log Landmark Groups
 
 Relying parties support many landmarks per log at a time. To compactly represent this, each log ID implicitly defines a series of trust anchor groups ({{Section 6 of !I-D.ietf-tls-trust-anchor-ids}}) called *landmark groups*.
