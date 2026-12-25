@@ -1309,7 +1309,7 @@ struct {
 } MTCProof;
 ~~~
 
-`extensions` MUST contain the log entry's `extensions` value ({{log-entries}}). Extensions MUST appear in the list in ascending order by `extension_type`, and the list MUST NOT contain two extensions with the same `extension_type`. Relying parties MUST accept and ignore extensions with unrecognized `extension_type`.
+`extensions` MUST contain the log entry's `extensions` value ({{log-entries}}). Extensions MUST appear in the list in ascending order by `extension_type`, and the list MUST NOT contain two extensions with the same `extension_type`. Relying parties MUST accept and ignore extensions with unrecognized `extension_type`. An MTCProof parser MUST reject the input if two extensions have the same `extension_type`, or if they are not in ascending order.
 
 `start` and `end` MUST contain the corresponding parameters of the chosen subtree. `inclusion_proof` MUST contain a subtree inclusion proof ({{subtree-inclusion-proofs}}) for the log entry and the subtree. Each hash in the proof is concatenated in order. The `signatures` field contains the chosen subtree cosignatures, encoded as Cosignature structures.
 
