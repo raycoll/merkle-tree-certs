@@ -1152,7 +1152,7 @@ Before signing a subtree of some log, the cosigner MUST ensure that `subtree_has
 
 * A cosigner MAY maintain a full copy of the log, e.g. if it's the log operator. The cosigner can then compute `subtree_hash` from this copy.
 
-* A cosigner MAY maintain the hash of the largest consistent tree observed by the log. The cosigner can then check `subtree_hash` with a subtree consistency proof ({{subtree-consistency-proofs}}).
+* A cosigner MAY maintain the hash of the largest consistent tree that it has observed for the log. The cosigner can then check `subtree_hash` with a subtree consistency proof ({{subtree-consistency-proofs}}).
 
 * A cosigner MAY maintain any other representation of the log which allows it to verify the consistency of the log.
 
@@ -1197,11 +1197,11 @@ This section defines the X.509 Certificate {{!RFC5280}} representation of a Merk
 
 * The `subject` field MUST be the CA ID as a PKIX distinguished name, as described in {{Section 4.1 of !I-D.ietf-tls-trust-anchor-ids}}.
 
-* The `subjectPublicKeyInfo` field MUST be the public key of the CA cosigner {{certification-authority-cosigners}}.
+* The `subjectPublicKeyInfo` field MUST be the public key of the CA cosigner ({{certification-authority-cosigners}}).
 
 * The `extensions` field MUST contain a critical Merkle Tree CA extension. This is defined below.
 
-* The subject key identifier extension ({{Section 4.2.1.2 of !RFC5280}}), if present, SHOULD be set to the CA ID {{ca-ids}}. The CA ID is encoded in its binary representation, as defined in {{Section 4 of !I-D.ietf-tls-trust-anchor-ids}}.
+* The subject key identifier extension ({{Section 4.2.1.2 of !RFC5280}}), if present, SHOULD be set to the CA ID ({{ca-ids}}). The CA ID is encoded in its binary representation, as defined in {{Section 4 of !I-D.ietf-tls-trust-anchor-ids}}.
 
 Other fields and extensions in {{!RFC5280}} apply unmodified. In particular:
 
@@ -1324,7 +1324,7 @@ An MTCProof parser MUST reject the input if there are duplicate `cosigner_id` va
 
 CAs, or other parties, MAY include GREASE {{!RFC8701}} cosignatures in an MTCProof by allocating an unused cosigner ID and inserting it into the `signatures` field. The `cosigner_id` is the unused cosigner ID and the `signature` is an arbitrary byte string. A cosigner ID allocated for GREASE MUST NOT be later repurposed for a real cosigner.
 
-The MTCProof is encoded into the `signatureValue` with no additional ASN.1 wrapping. The most significant bit of the first octet of the signature value SHALL become the first bit of the bit string, and so on through the least significant bit of the last octet of the signature value, which SHALL become the last bit of the bit string
+The MTCProof is encoded into the `signatureValue` with no additional ASN.1 wrapping. The most significant bit of the first octet of the signature value SHALL become the first bit of the bit string, and so on through the least significant bit of the last octet of the signature value, which SHALL become the last bit of the bit string.
 
 ## Standalone Certificates
 
@@ -1671,7 +1671,7 @@ Trust anchor groups containing Merkle Tree CAs can represent landmarks with an O
 Given non-negative integers `V` and `T`, the group `base.V` contains standalone certificates issued by some CA in version `V` of the group. The group `base.V.T` contains:
 
 * Standalone certificates issued by some CA in version `V` of the group.
-* Landmark-relative certificates issued one of the above CAs, provided the landmark was active at time `start_time + T * tick_duration`.
+* Landmark-relative certificates issued by one of the above CAs, provided the landmark was active at time `start_time + T * tick_duration`.
 
 `start_time` SHOULD be set to sometime before the group is in use. `tick_duration` SHOULD be set near the expected time between landmarks in the group, e.g. one hour. This predictable cadence allows the CA to describe the trust anchor groups ({{Section 7.2 of !I-D.ietf-tls-trust-anchor-ids}}) for issued certificates without additional coordination. Concretely, if a CA was added in `V_min`, was removed in `V_max + 1`, and issues a certificate whose landmark was first active at time `T_min` and last active at time `T_max`:
 
@@ -1718,7 +1718,7 @@ The standalone certificate response SHOULD additionally carry an "acme-optional-
 
 When downloading either certificate ({{Section 7.4.2 of !RFC8555}}), ACME clients supporting Merkle Tree certificates SHOULD send "application/pem-certificate-chain-with-properties" in their Accept header ({{Section 12.5.1 of !RFC9110}}). ACME servers issuing Merkle Tree certificates SHOULD then respond with that content type to include a CertificatePropertyList.
 
-The CertificatePropertyList SHOULD include trust anchor ID information as described in {{Section 7.5 of !I-D.ietf-tls-trust-anchor-ids}}. {{use-in-tls}} describes the trust anchor ID assignments for standalone and landmark-relative certificates. At minimum, the ACME server SHOULD include:
+The CertificatePropertyList SHOULD include trust anchor ID information as described in {{Section 7.4 of !I-D.ietf-tls-trust-anchor-ids}}. {{use-in-tls}} describes the trust anchor ID assignments for standalone and landmark-relative certificates. At minimum, the ACME server SHOULD include:
 
 * A `trust_anchor_id` property with the trust anchor IDs described in {{standalone-certificates-tls}} and {{landmark-relative-certificates-tls}}
 * A `trust_anchor_groups` property with the information described in {{single-log-landmark-groups}}
